@@ -2,7 +2,7 @@
 
 Path: `/server/login`
 
-Header: `Content-type: application/json`
+Header: `Content-Type: application/json`
 
 Body:
 ```json
@@ -43,7 +43,7 @@ Path: `/server/map`
 
 Headers (these apply for all other `/server` calls):
 ```http request
-Content-type: application-json
+Content-Type: application/json
 Authorization: Bearer <token>
 ```
 
