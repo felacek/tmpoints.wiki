@@ -1,6 +1,8 @@
-### For both registering new servers and logging in, do NOT lose this password cause then I have to manually change it
+### Log in and authenticate
 
-Path: `/server/login`
+Path: `/points/login`
+
+Method: POST
 
 Header: `Content-Type: application/json`
 
@@ -23,15 +25,18 @@ Response (if OK):
     [{
       "login": <player login>: string,
       "points": <amount of points>: int,
+      "streak": <the player's current streak>: int,
       "completeableQuests": <array of quests>:
         [{
+          "id": <id of the quest, send this to tmpoints>: int,
           "name": <unique name of the quest>: string,
           "description": <the thing to display to players what they should do>: string,
           "type": <type of the quest>: "FINISHES|AUTHOR|LOCAL|DEDI|MISC",
           "goal": <required amount/time/whatever to get>: int,
           "reward": <points awarded for completing>: int,
-          "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string,
-          "id": <id of the quest, send this to tmpoints>: int
+          "amount": <how many times total to complete the task to finish the quest>: int,
+          "remaining": <how many times remaining to complete the task to finish the quest>: int,
+          "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string
         }]
     }]
 }
@@ -39,9 +44,11 @@ Response (if OK):
 
 ### Map changed
 
-Path: `/server/map`
+Path: `/points/map`
 
-Headers (these apply for all other `/server` calls):
+Method: POST
+
+Headers (these apply for all other `/points` calls thenceforward):
 ```http request
 Content-Type: application/json
 Authorization: Bearer <token>
@@ -59,33 +66,42 @@ Response: empty
 
 ### Player joined
 
-Path: `/server/join/<player login>`
+Path: `/points/join/<player login>`
+
+Method: POST
 
 Response:
 ```json
 {
   "login": <player login>: string,
   "points": <amount of points>: int,
+  "streak": <the player's current streak>: int,
   "completeableQuests": <array of quests>:
     [{
+      "id": <id of the quest, send this to tmpoints>: int,
       "name": <unique name of the quest>: string,
       "description": <the thing to display to players what they should do>: string,
       "type": <type of the quest>: "FINISHES|AUTHOR|LOCAL|DEDI|MISC",
       "goal": <required amount/time/whatever to get>: int,
       "reward": <points awarded for completing>: int,
-      "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string,
-      "id": <id of the quest, send this to tmpoints>: int
+      "amount": <how many times total to complete the task to finish the quest>: int,
+      "remaining": <how many times remaining to complete the task to finish the quest>: int,
+      "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string
     }]  
 }
 ```
 
 ### Player left
 
-Path: `/server/leave/<player login>`
+Path: `/points/leave/<player login>`
+
+Method: POST
 
 ### Player finished
 
-Path: `/server/finished/<player login>`
+Path: `/points/finished/<player login>`
+
+Method: POST
 
 Body:
 ```json
@@ -104,33 +120,40 @@ Response:
     {
       "login": <player login>: string,
       "points": <amount of points>: int,
+      "streak": <the player's current streak>: int,
       "completeableQuests": <array of quests>:
         [{
+          "id": <id of the quest, send this to tmpoints>: int,
           "name": <unique name of the quest>: string,
           "description": <the thing to display to players what they should do>: string,
           "type": <type of the quest>: "FINISHES|AUTHOR|LOCAL|DEDI|MISC",
           "goal": <required amount/time/whatever to get>: int,
           "reward": <points awarded for completing>: int,
-          "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string,
-          "id": <id of the quest, send this to tmpoints>: int
+          "amount": <how many times total to complete the task to finish the quest>: int,
+          "remaining": <how many times remaining to complete the task to finish the quest>: int,
+          "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string
         }]
     },
   "completedQuests": <array of quests completed by doing this finish>:
     [{
+      "id": <id of the quest, send this to tmpoints>: int,
       "name": <unique name of the quest>: string,
       "description": <the thing to display to players what they should do>: string,
       "type": <type of the quest>: "FINISHES|AUTHOR|LOCAL|DEDI|MISC",
       "goal": <required amount/time/whatever to get>: int,
       "reward": <points awarded for completing>: int,
-      "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string,
-      "id": <id of the quest, send this to tmpoints>: int
+      "amount": <how many times total to complete the task to finish the quest>: int,
+      "remaining": <how many times remaining to complete the task to finish the quest>: int,
+      "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string
     }]
 }
 ```
 
 ### Complete a non-mapfinish-based quest
 
-Path: `/server/complete-misc/<player login>/<quest id>`
+Path: `/points/complete-misc/<player login>/<quest id>`
+
+Method: POST
 
 Response (it's the exact same):
 ```json
@@ -139,26 +162,31 @@ Response (it's the exact same):
     {
       "login": <player login>: string,
       "points": <amount of points>: int,
+      "streak": <the player's current streak>: int,
       "completeableQuests": <array of quests>:
         [{
+          "id": <id of the quest, send this to tmpoints>: int,
           "name": <unique name of the quest>: string,
           "description": <the thing to display to players what they should do>: string,
           "type": <type of the quest>: "FINISHES|AUTHOR|LOCAL|DEDI|MISC",
           "goal": <required amount/time/whatever to get>: int,
           "reward": <points awarded for completing>: int,
-          "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string,
-          "id": <id of the quest, send this to tmpoints>: int
+          "amount": <how many times total to complete the task to finish the quest>: int,
+          "remaining": <how many times remaining to complete the task to finish the quest>: int,
+          "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string
         }]
     },
   "completedQuests": <array of quests completed by doing this finish>:
     [{
+      "id": <id of the quest, send this to tmpoints>: int,
       "name": <unique name of the quest>: string,
       "description": <the thing to display to players what they should do>: string,
       "type": <type of the quest>: "FINISHES|AUTHOR|LOCAL|DEDI|MISC",
       "goal": <required amount/time/whatever to get>: int,
       "reward": <points awarded for completing>: int,
-      "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string,
-      "id": <id of the quest, send this to tmpoints>: int
+      "amount": <how many times total to complete the task to finish the quest>: int,
+      "remaining": <how many times remaining to complete the task to finish the quest>: int,
+      "server": <login of the only server this quest can be completed on, null if can be completed on any server>: string
     }]
 }
 ```
