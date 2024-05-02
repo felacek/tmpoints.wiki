@@ -1,4 +1,4 @@
-Welcome to the tmpoints wiki!
+Welcome to the [TMPoints](https://trakman.ptrk.eu/points) wiki!
 
 To get started, either get a plugin for your server controller or write one yourself.
 
